@@ -1,0 +1,9 @@
+/* Etiquetas técnicas sobre as imagens. */
+#products .product-media-v041{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;height:192px;min-height:0;overflow:hidden;border-radius:10px;border:1px solid #dfe6ef;background:#f8fafc;isolation:isolate}
+#products .product-media-v041 img,#products .product-media-v041 .placeholder{width:100%;height:100%;min-height:0;object-fit:contain;border:0;border-radius:0;margin:0;background:#f8fafc}
+#products .product-media-v041.has-sticker img,#products .product-media-v041.has-sticker .placeholder{padding:6px 6px 54px}
+.product-spec-sticker{position:absolute;bottom:5px;left:5px;right:5px;z-index:2;display:flex;flex-direction:column;gap:1px;padding:6px 8px;background:linear-gradient(105deg,#0a2347,#123f73);color:#fff;border:1px solid #76d9e0;border-radius:8px;box-shadow:0 2px 6px #0b1e4240;line-height:1.2;text-align:left;pointer-events:none}
+.product-spec-sticker .sticker-material{font-size:10px;letter-spacing:.035em;font-weight:700;color:#99f4e7;overflow-wrap:anywhere}
+.product-spec-sticker strong{font-size:clamp(16px,2vw,22px);font-weight:850;letter-spacing:-.035em}
+.product-spec-sticker .sticker-detail{font-size:10px;color:#e0edf9;overflow-wrap:anywhere}
+@media(max-width:760px){#products .product-media-v041{height:160px}#products .product-media-v041.has-sticker img,#products .product-media-v041.has-sticker .placeholder{padding-bottom:55px}.product-spec-sticker{padding:5px 6px}.product-spec-sticker strong{font-size:17px}.product-spec-sticker .sticker-material,.product-spec-sticker .sticker-detail{font-size:9px}}
