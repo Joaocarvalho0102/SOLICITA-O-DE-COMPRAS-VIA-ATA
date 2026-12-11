@@ -33,7 +33,7 @@ function findProduct(query){let q=normalized(query);q=q.replace(/\b(preciso|quer
 const synonym={parafusos:'parafuso',arruelas:'arruela',porcas:'porca',cabos:'cabo',filamentos:'filamento',chapas:'chapa',brocas:'broca',baterias:'bateria',luvas:'luva',rolamentos:'rolamento',discos:'disco',fitas:'fita',conectores:'conector',leds:'led',motores:'motor',rebites:'rebite'};
 tokens=tokens.map(t=>synonym[t]||t);
 return active().map(p=>{const name=normalized(p.name),hay=normalized([p.sku,p.name,p.description,p.category,p.colors,p.spec_options].join(' '));const hit=tokens.filter(t=>hay.includes(t)).length;const exact=tokens.filter(t=>name.includes(t)).length;const missing=tokens.length-hit;return {p,score:hit*5+exact*3-missing*4,hit,missing}}).filter(x=>x.hit&&x.score>0).sort((a,b)=>a.missing-b.missing||b.score-a.score||a.p.name.localeCompare(b.p.name,'pt-BR')).slice(0,7).map(x=>x.p)}
-function quantityFrom(q){const n=normalized(q).match(/(?:^|\b)(?:quero|preciso|adicionar|adicione|coloque|comprar|colocar|incluir|inclua)\s+(\d{1,6})(?=\s|$)|^(\d{1,6})\s+(?=[a-z])/);return n?clamp(n[1]||n[2]):null}
+function quantityFrom(q){const n=normalized(q).match(/(?:^|\b)(?:quero|preciso|adicionar|adicione|coloque|comprar|colocar|incluir|inclua)\s+(?:de\s+)?(\d{1,6})(?=\s|$)|^(\d{1,6})\s+(?=[a-z])/);return n?clamp(n[1]||n[2]):null}
 const launcher=$('assistLaunch'),panel=$('assistPanel'),log=$('assistLog'),form=$('assistForm'),field=$('assistInput');let pendingQuantity=null;
 const scrollChat=()=>{log.scrollTop=log.scrollHeight};
 function bubble(message,me=false){const d=document.createElement('div');d.className='bubble'+(me?' me':'');d.textContent=message;log.append(d);while(log.children.length>70)log.firstChild.remove();scrollChat();return d}
