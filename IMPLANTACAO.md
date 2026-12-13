@@ -4,7 +4,7 @@ O GitHub Pages hospeda a interface. Não é ambiente autorizado para armazenamen
 
 ## Banco e autenticação
 1. Criar projeto Supabase na conta/organização autorizada.
-2. Em projeto vazio, executar supabase/schema.sql e depois supabase/migrations/20261212_employee_access.sql. Se já houver banco com versão anterior, conferir as migrações aplicadas; aplicar a anual OC se ainda necessária e então employee_access. Fazer backup antes.
+2. Em projeto vazio, executar somente `supabase/install.sql` no SQL Editor. O arquivo reúne o esquema e a migração de usuários em uma transação e verifica a estrutura e permissões básicas. Não executar os arquivos separados depois dele. Se já houver banco com versão anterior, conferir as migrações aplicadas; aplicar a anual OC se ainda necessária e então employee_access. Fazer backup antes.
 3. Em Authentication, ativar e-mail/senha e confirmação obrigatória de e-mail. Configurar Site URL e Redirect URLs com o endereço público do portal (sem parâmetros), habilitar proteção contra abuso e SMTP institucional autorizado. Manter alterações de e-mail sob controle: a autorização é vinculada ao e-mail original.
 4. No SQL Editor privado, cadastrar o domínio institucional real e o primeiro administrador, substituindo TODOS os valores de exemplo. Não publicar nomes ou e-mails de funcionários no repositório.
 
