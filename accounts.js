@@ -6,7 +6,7 @@ const busy=(f,on)=>{const b=f.querySelector('button[type=submit],button.primary'
 const err=e=>e?.message||'Falha de comunicação. Tente novamente.';
 const validPassword=s=>s.length>=8&&new TextEncoder().encode(s).length<=72;
 const emailValue=f=>f.elements.email.value.trim().toLowerCase();
-const sync=()=>{$('profileNav').hidden=!user||!profile;$('account').textContent=user?'Sair':'Entrar';$('identity').textContent=user?(profile?.full_name||user.email):'Visitante';};
+const sync=()=>{$('profileNav').hidden=!user||!profile;$('account').textContent=user?'Sair':'Entrar';$('identity').textContent='';if(user&&profile){const img=$('headerAvatar'),initial=$('headerInitial'),ok=/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(profile.avatar||'');img.hidden=!ok;initial.hidden=ok;if(ok)img.src=profile.avatar;else img.removeAttribute('src');initial.textContent=(profile.full_name||'?').trim().slice(0,1).toUpperCase()||'?';$('headerTeam').textContent=profile.team||'Equipe a definir';}else{$('headerAvatar').removeAttribute('src');$('headerTeam').textContent='';}};
 if(!db){say('mode','Não foi possível conectar ao serviço. Verifique a internet e recarregue. O modo demonstração não será usado.');$('account').disabled=true;render();renderCart();return;}
 const oldLoad=load;
 load=async()=>{try{await oldLoad();sync();}catch(e){sync();notify(err(e));throw e}};

@@ -1,4 +1,4 @@
-# Compras Via ATA FRC — piloto v0.6.1
+# Compras Via ATA FRC — piloto v0.6.2
 Base visual preservada: v0.5.0. Novo projeto Supabase, sem SSO institucional.
 - Instalação limpa: supabase/install-v061.sql e supabase/migrations/20261215_reserved_owner_pending_bootstrap.sql. Não reaplicar migrações antigas de convite.
 - Cadastro de solicitantes pelo portal, senha protegida pelo Supabase Auth; conta pendente até liberação. O e-mail reservado para o administrador inicial é cadastrado privadamente no banco, nunca no código.
@@ -7,3 +7,6 @@ Base visual preservada: v0.5.0. Novo projeto Supabase, sem SSO institucional.
 - Catálogo restaurado privadamente a partir da cópia de referência (111 itens). Validar preços e atas antes de compras reais.
 - Banco hospedado no Supabase, não no computador. O projeto anterior não estava acessível no momento da nova implantação; não foram migrados usuários, pedidos ou senhas antigos.
 - Antes da produção: validar login, cadastro, aprovação, compras, controle de abuso, firewall, proteção de dados e envio de comprovantes (SMTP/Resend não configurados).
+
+## V0.6.2
+Carrinho flutuante, foto/equipe no cabeçalho, PDF nomeado por OC e equipe, envio manual do comprovante. Decisões registradas com notificação pendente auditável e reenvio administrativo. Para envio real, configurar RESEND_API_KEY e RECEIPT_FROM (remetente autorizado) nos segredos Edge Functions. Sem configuração, PDF continua disponível e e-mail fica pendente. Não compartilhar chaves no GitHub. Nenhum envio retroativo de decisões anteriores.
