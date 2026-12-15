@@ -1,2 +1,2 @@
-// Chave pública do cliente. Segurança aplicada pelo Supabase RLS.
-window.ATA_CONFIG = {"supabaseUrl":"https://lgqvdfjrbovkfhnlqqys.supabase.co","supabaseKey":"sb_publishable_9yE-7aknMqVa1iSSnRiKzA_-rzITx5W"};
+// Somente credencial pública. Nunca incluir senha ou chave privilegiada.
+window.ATA_CONFIG = {"supabaseUrl":"https://ctgsyswbitnqnzkxzawg.supabase.co","supabaseKey":"sb_publishable_q-vstDn2okBWWcmjq8tDPA_DyB13KV-"};

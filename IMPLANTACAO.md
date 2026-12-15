@@ -1,9 +1,9 @@
-# Compras Via ATA FRC — piloto v0.6.0
-Base visual: v0.5.0. Banco Supabase existente, sem SSO institucional. Autenticação própria por e-mail e senha (hash gerenciado pelo Supabase Auth; senhas nunca expostas ao administrador).
-- Cadastro público de teste: Edge Function register-account, apenas novos solicitantes, pendentes, sem verificação de caixa postal. Limite inicial de 30 registros/24h; não usar dados reais antes de homologação.
-- Administrador existente preservado. Verificar identidade e titularidade do e-mail por procedimento autorizado antes de liberar compras e definir equipe. Nenhum usuário pode promover a si mesmo ou criar outro administrador.
-- Perfil: nome, telefone, foto JPEG/PNG redimensionada, e-mail de login somente leitura. RLS protege acesso. Alteração de senha exige login com a senha atual.
-- Não foi alterada a senha da conta existente. Recuperação por e-mail depende do SMTP/serviço de envio. Não contornar restrições institucionais.
-- Banco hospedado no Supabase, não instalado no computador. GitHub Pages continua publicando apenas código e catálogo ilustrativo, sem preços privados.
-- V0.5.0 preservada no histórico; migrações aplicadas mantidas para auditabilidade; fluxos de convite anteriores aposentados.
-- Antes da produção: validar login, cadastro, permissões, compras, limites, proteção contra abuso, rede institucional e tratamento de dados; configurar envio de comprovantes.
+# Compras Via ATA FRC — piloto v0.6.1
+Base visual preservada: v0.5.0. Novo projeto Supabase, sem SSO institucional.
+- Instalação limpa: supabase/install-v061.sql e supabase/migrations/20261215_reserved_owner_pending_bootstrap.sql. Não reaplicar migrações antigas de convite.
+- Cadastro de solicitantes pelo portal, senha protegida pelo Supabase Auth; conta pendente até liberação. O e-mail reservado para o administrador inicial é cadastrado privadamente no banco, nunca no código.
+- Para ativar o administrador inicial: o proprietário do projeto deve desativar o cadastro público direto (Allow new users to sign up), criar a conta em Authentication > Users > Add user > Create new user, escolher senha própria e confirmar administrativamente a identidade. A conta criada fica pendente; o proprietário do projeto precisa liberar explicitamente o UUID verificado no banco. Não há promoção automática por e-mail, nem senha padrão no código.
+- Perfil: nome, telefone, foto e e-mail de login. Senhas e chaves privilegiadas jamais são publicadas. Alteração de senha exige autenticação.
+- Catálogo restaurado privadamente a partir da cópia de referência (111 itens). Validar preços e atas antes de compras reais.
+- Banco hospedado no Supabase, não no computador. O projeto anterior não estava acessível no momento da nova implantação; não foram migrados usuários, pedidos ou senhas antigos.
+- Antes da produção: validar login, cadastro, aprovação, compras, controle de abuso, firewall, proteção de dados e envio de comprovantes (SMTP/Resend não configurados).
