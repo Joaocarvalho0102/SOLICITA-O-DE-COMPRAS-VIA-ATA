@@ -13,7 +13,11 @@ Deno.serve(async(req)=>{
  if(ue||!user)return reply({error:"Sessão inválida"},401);
  const {data:admin,error:ae}=await db.rpc("is_admin");
  if(ae||admin!==true)return reply({error:"Acesso administrativo necessário"},403);
- const {order_id}=await req.json();
+ const {order_id,action}=await req.json();
+ if(action==="check-config"){
+ const missing=["RESEND_API_KEY","RECEIPT_FROM"].filter(name=>!Deno.env.get(name)?.trim());
+ return reply({configured:missing.length===0,missing});
+ }
  if(typeof order_id!=="string"||!/^[0-9a-f-]{36}$/i.test(order_id))return reply({error:"Protocolo inválido"},400);
  const {data:o,error:oe}=await db.from("orders").select("id,number,email,status").eq("id",order_id).single();
  if(oe||!o||!["approved","rejected"].includes(o.status))return reply({error:"Decisão ainda não registrada"},409);
