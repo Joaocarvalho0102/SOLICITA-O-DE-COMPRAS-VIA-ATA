@@ -1,4 +1,4 @@
-# Compras Via ATA FRC — piloto v0.6.5
+# Compras Via ATA FRC — piloto v0.6.6
 Base visual preservada: v0.5.0. Novo projeto Supabase, sem SSO institucional.
 - Instalação limpa: supabase/install-v061.sql e supabase/migrations/20261215_reserved_owner_pending_bootstrap.sql. Não reaplicar migrações antigas de convite.
 - Cadastro de solicitantes pelo portal, senha protegida pelo Supabase Auth; conta pendente até liberação. O e-mail reservado para o administrador inicial é cadastrado privadamente no banco, nunca no código.
@@ -19,3 +19,6 @@ Novas contas recebem acesso padrão automaticamente, sem aprovação manual, ap�
 
 ## V0.6.5
 A validação gerencial aparece no início da administração. O administrador pode revisar quantidades e remover itens de pedidos pendentes, com transação, controle de revisão e auditoria antes/depois. Não é permitido esvaziar a solicitação; use Recusar. A decisão e o PDF utilizam os dados revisados. Usuários padrão não editam solicitações após envio. Removido botão Instalar, mantido fallback offline. Carrinhos exibem somente ícone e preço.
+
+## V0.6.6 — envio de comprovante
+Após registrar uma nova OC, o portal tenta enviar o PDF ao endereço associado à solicitação usando a Edge Function send-receipt. Abrir comprovantes antigos não dispara envios automáticos; o botão Enviar para o e-mail continua disponível. Falhas de envio não cancelam a OC nem impedem baixar o PDF. O destinatário é obtido do banco, não de campo livre do navegador. Para entrega real, configure RESEND_API_KEY e RECEIPT_FROM nos segredos do projeto, com remetente de domínio autorizado; o painel Serviço de e-mail verifica a presença dos segredos. Para recuperação de senha, opcionalmente configure o SMTP do mesmo provedor nas configurações Auth, sem reutilizar endpoints de recuperação para enviar documentos. Não armazenar credenciais no GitHub. Não foi configurada conta externa nem efetuado envio real nesta atualização.
